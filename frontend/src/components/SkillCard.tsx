@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Avatar, Typography, Tag, Space, Button, List, Popconfirm, App } from 'antd';
 import { PlusOutlined, UserOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useGetIdentity } from '@refinedev/core';
-import { fetchJson } from '@activitypods/refine-providers/utils';
+import { useOutbox } from '@activitypods/refine-hooks';
 import dayjs from 'dayjs';
 import 'dayjs/locale/fr';
 import type { NetworkMember, NetworkSkill } from '../hooks/useNetworkSkills';
@@ -11,7 +11,7 @@ import type { Endorsement } from '../hooks/useEndorsements';
 import { getCategoryIcon } from '../config/categoryIcons';
 import { GRADE_COLORS } from '../config/gradeColors';
 import { openAppProfileUrl } from '../config/openApp';
-import { authProvider } from '../providers';
+import { AS_PUBLIC, JSON_CONTEXT } from '../config/jsonld';
 import EndorseDialog from './EndorseDialog';
 import { PRIMARY_COLOR, PRIMARY_COLOR_BG } from '../config/theme';
 
@@ -48,7 +48,6 @@ const STACK_LIMIT = 3;
 // refetch is the simplest way to pick it up without the user having to reload the page.
 const REFETCH_DELAY_MS = 30000;
 
-const AS_PUBLIC = 'https://www.w3.org/ns/activitystreams#Public';
 const APODS_RECOMMENDED_BY = ['http://activitypods.org/ns/core#recommendedBy', 'apods:recommendedBy'];
 
 const asId = (value: unknown): string | undefined => {
@@ -94,6 +93,7 @@ type Props = {
 const SkillCard = ({ member, skill, token }: Props) => {
   const { message } = App.useApp();
   const { data: identity } = useGetIdentity<{ id: string }>();
+  const outbox = useOutbox({ jsonContext: JSON_CONTEXT });
   const [recommendationUris, setRecommendationUris] = useState(skill.recommendationUris);
   useEffect(() => setRecommendationUris(skill.recommendationUris), [skill.recommendationUris]);
 
@@ -101,7 +101,7 @@ const SkillCard = ({ member, skill, token }: Props) => {
   const [expanded, setExpanded] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deletingUri, setDeletingUri] = useState<string>();
-  const refetchTimer = useRef<ReturnType<typeof setTimeout>>();
+  const refetchTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(refetchTimer.current), []);
 
@@ -115,25 +115,11 @@ const SkillCard = ({ member, skill, token }: Props) => {
   const handleDelete = async (endorsementUri: string) => {
     setDeletingUri(endorsementUri);
     try {
-      const session = authProvider.getSession();
-      if (!session || !identity) throw new Error('Not authenticated');
-      const { json: myActor } = await fetchJson(identity.id, {}, session.token);
-      const outboxUri = myActor?.outbox;
-      if (!outboxUri) throw new Error("Impossible de trouver votre boîte d'envoi (outbox)");
-
-      await fetchJson(
-        outboxUri,
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            '@context': 'https://www.w3.org/ns/activitystreams',
-            type: 'Undo',
-            object: endorsementUri,
-            to: [member.webId, AS_PUBLIC]
-          })
-        },
-        session.token
-      );
+      await outbox.post({
+        type: 'Undo',
+        object: endorsementUri,
+        to: [member.webId, AS_PUBLIC]
+      });
 
       // Optimistic: the recipient's own backend removes apods:recommendedBy asynchronously, same
       // as adding one — hide it locally right away, then reconcile with a delayed refetch.

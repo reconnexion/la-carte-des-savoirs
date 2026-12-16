@@ -1,0 +1,320 @@
+[
+  {
+    "slug": "alimentation-et-cuisine",
+    "label": "Alimentation et cuisine"
+  },
+  {
+    "slug": "jardinage-et-nature",
+    "label": "Jardinage et nature"
+  },
+  {
+    "slug": "bricolage-et-fabrication",
+    "label": "Bricolage et fabrication"
+  },
+  {
+    "slug": "numerique-et-informatique",
+    "label": "Numérique et informatique"
+  },
+  {
+    "slug": "bien-etre-et-sante",
+    "label": "Bien-être et santé"
+  },
+  {
+    "slug": "arts-et-creativite",
+    "label": "Arts et créativité"
+  },
+  {
+    "slug": "savoirs-de-la-maison",
+    "label": "Savoirs de la maison"
+  },
+  {
+    "slug": "mobilite-et-mecanique",
+    "label": "Mobilité et mécanique"
+  },
+  {
+    "slug": "education-et-langues",
+    "label": "Éducation et langues"
+  },
+  {
+    "slug": "administratif-et-juridique",
+    "label": "Administratif et juridique"
+  },
+  {
+    "slug": "communication-et-organisation",
+    "label": "Communication et organisation"
+  },
+  {
+    "slug": "savoir-etre-et-entraide",
+    "label": "Savoir-être et entraide"
+  },
+  {
+    "slug": "cuisine-vegetarienne",
+    "label": "Cuisine végétarienne",
+    "parent": "alimentation-et-cuisine"
+  },
+  {
+    "slug": "patisserie",
+    "label": "Pâtisserie",
+    "parent": "alimentation-et-cuisine"
+  },
+  {
+    "slug": "fermentation-kefir-kombucha-choucroute...",
+    "label": "Fermentation (kéfir, kombucha, choucroute...)",
+    "parent": "alimentation-et-cuisine"
+  },
+  {
+    "slug": "conservation-et-conserves-maison",
+    "label": "Conservation et conserves maison",
+    "parent": "alimentation-et-cuisine"
+  },
+  {
+    "slug": "brassage-de-biere-maison",
+    "label": "Brassage de bière maison",
+    "parent": "alimentation-et-cuisine"
+  },
+  {
+    "slug": "permaculture",
+    "label": "Permaculture",
+    "parent": "jardinage-et-nature"
+  },
+  {
+    "slug": "potager",
+    "label": "Potager",
+    "parent": "jardinage-et-nature"
+  },
+  {
+    "slug": "arbres-fruitiers-et-taille",
+    "label": "Arbres fruitiers et taille",
+    "parent": "jardinage-et-nature"
+  },
+  {
+    "slug": "apiculture",
+    "label": "Apiculture",
+    "parent": "jardinage-et-nature"
+  },
+  {
+    "slug": "botanique-et-plantes-sauvages",
+    "label": "Botanique et plantes sauvages",
+    "parent": "jardinage-et-nature"
+  },
+  {
+    "slug": "menuiserie",
+    "label": "Menuiserie",
+    "parent": "bricolage-et-fabrication"
+  },
+  {
+    "slug": "electricite",
+    "label": "Électricité",
+    "parent": "bricolage-et-fabrication"
+  },
+  {
+    "slug": "plomberie",
+    "label": "Plomberie",
+    "parent": "bricolage-et-fabrication"
+  },
+  {
+    "slug": "couture",
+    "label": "Couture",
+    "parent": "bricolage-et-fabrication"
+  },
+  {
+    "slug": "reparation-de-velo",
+    "label": "Réparation de vélo",
+    "parent": "bricolage-et-fabrication"
+  },
+  {
+    "slug": "developpement-web",
+    "label": "Développement web",
+    "parent": "numerique-et-informatique"
+  },
+  {
+    "slug": "depannage-informatique",
+    "label": "Dépannage informatique",
+    "parent": "numerique-et-informatique"
+  },
+  {
+    "slug": "montage-video",
+    "label": "Montage vidéo",
+    "parent": "numerique-et-informatique"
+  },
+  {
+    "slug": "bureautique",
+    "label": "Bureautique",
+    "parent": "numerique-et-informatique"
+  },
+  {
+    "slug": "photographie-numerique",
+    "label": "Photographie numérique",
+    "parent": "numerique-et-informatique"
+  },
+  {
+    "slug": "massage",
+    "label": "Massage",
+    "parent": "bien-etre-et-sante"
+  },
+  {
+    "slug": "yoga",
+    "label": "Yoga",
+    "parent": "bien-etre-et-sante"
+  },
+  {
+    "slug": "premiers-secours",
+    "label": "Premiers secours",
+    "parent": "bien-etre-et-sante"
+  },
+  {
+    "slug": "naturopathie",
+    "label": "Naturopathie",
+    "parent": "bien-etre-et-sante"
+  },
+  {
+    "slug": "meditation",
+    "label": "Méditation",
+    "parent": "bien-etre-et-sante"
+  },
+  {
+    "slug": "dessin-et-peinture",
+    "label": "Dessin et peinture",
+    "parent": "arts-et-creativite"
+  },
+  {
+    "slug": "musique",
+    "label": "Musique",
+    "parent": "arts-et-creativite"
+  },
+  {
+    "slug": "theatre",
+    "label": "Théâtre",
+    "parent": "arts-et-creativite"
+  },
+  {
+    "slug": "ceramique-et-poterie",
+    "label": "Céramique et poterie",
+    "parent": "arts-et-creativite"
+  },
+  {
+    "slug": "ecriture-creative",
+    "label": "Écriture créative",
+    "parent": "arts-et-creativite"
+  },
+  {
+    "slug": "tricot-et-crochet",
+    "label": "Tricot et crochet",
+    "parent": "savoirs-de-la-maison"
+  },
+  {
+    "slug": "menage-ecologique",
+    "label": "Ménage écologique",
+    "parent": "savoirs-de-la-maison"
+  },
+  {
+    "slug": "rangement-et-minimalisme",
+    "label": "Rangement et minimalisme",
+    "parent": "savoirs-de-la-maison"
+  },
+  {
+    "slug": "cuisine-du-quotidien",
+    "label": "Cuisine du quotidien",
+    "parent": "savoirs-de-la-maison"
+  },
+  {
+    "slug": "mecanique-automobile",
+    "label": "Mécanique automobile",
+    "parent": "mobilite-et-mecanique"
+  },
+  {
+    "slug": "mecanique-velo",
+    "label": "Mécanique vélo",
+    "parent": "mobilite-et-mecanique"
+  },
+  {
+    "slug": "apprentissage-de-la-conduite",
+    "label": "Apprentissage de la conduite",
+    "parent": "mobilite-et-mecanique"
+  },
+  {
+    "slug": "navigation-et-voile",
+    "label": "Navigation et voile",
+    "parent": "mobilite-et-mecanique"
+  },
+  {
+    "slug": "soutien-scolaire",
+    "label": "Soutien scolaire",
+    "parent": "education-et-langues"
+  },
+  {
+    "slug": "langues-etrangeres",
+    "label": "Langues étrangères",
+    "parent": "education-et-langues"
+  },
+  {
+    "slug": "lecture-a-voix-haute",
+    "label": "Lecture à voix haute",
+    "parent": "education-et-langues"
+  },
+  {
+    "slug": "prise-de-parole-en-public",
+    "label": "Prise de parole en public",
+    "parent": "education-et-langues"
+  },
+  {
+    "slug": "demarches-administratives",
+    "label": "Démarches administratives",
+    "parent": "administratif-et-juridique"
+  },
+  {
+    "slug": "droit-du-travail",
+    "label": "Droit du travail",
+    "parent": "administratif-et-juridique"
+  },
+  {
+    "slug": "comptabilite",
+    "label": "Comptabilité",
+    "parent": "administratif-et-juridique"
+  },
+  {
+    "slug": "redaction-de-courriers",
+    "label": "Rédaction de courriers",
+    "parent": "administratif-et-juridique"
+  },
+  {
+    "slug": "gestion-de-projet",
+    "label": "Gestion de projet",
+    "parent": "communication-et-organisation"
+  },
+  {
+    "slug": "animation-de-groupe",
+    "label": "Animation de groupe",
+    "parent": "communication-et-organisation"
+  },
+  {
+    "slug": "facilitation-de-reunions",
+    "label": "Facilitation de réunions",
+    "parent": "communication-et-organisation"
+  },
+  {
+    "slug": "community-management",
+    "label": "Community management",
+    "parent": "communication-et-organisation"
+  },
+  {
+    "slug": "garde-d-enfants",
+    "label": "Garde d'enfants",
+    "parent": "savoir-etre-et-entraide"
+  },
+  {
+    "slug": "accompagnement-et-ecoute",
+    "label": "Accompagnement et écoute",
+    "parent": "savoir-etre-et-entraide"
+  },
+  {
+    "slug": "mediation-de-conflits",
+    "label": "Médiation de conflits",
+    "parent": "savoir-etre-et-entraide"
+  },
+  {
+    "slug": "aide-aux-demarches-numeriques",
+    "label": "Aide aux démarches numériques",
+    "parent": "savoir-etre-et-entraide"
+  }
+]

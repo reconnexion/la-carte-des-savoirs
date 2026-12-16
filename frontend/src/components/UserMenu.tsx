@@ -1,4 +1,4 @@
-import { useGetIdentity } from '@refinedev/core';
+import { useGetIdentity, useLogout } from '@refinedev/core';
 import { Avatar, Dropdown, Space } from 'antd';
 import {
   AppstoreOutlined,
@@ -12,7 +12,6 @@ import {
 
 import useNodeinfo from '../hooks/useNodeinfo';
 import urlJoin from '../utils/urlJoin';
-import { authProvider } from '../providers';
 import { DONATION_URL } from '../config/donation';
 
 // Pages of the Pod provider's own frontend, the same ones Welcome to my place's user menu links to.
@@ -33,14 +32,8 @@ const UserMenu = ({ isMobile }: Props) => {
   const { data: identity } = useGetIdentity<{ id: string; name?: string; avatar?: string }>();
   const { data: nodeinfo } = useNodeinfo(identity?.id ? new URL(identity.id).host : undefined);
   const frontendUrl = nodeinfo?.metadata?.frontend_url;
-
-  // Bypass useLogout()'s mutation: the package's authProvider.logout() hardcodes a redirect to
-  // this app's own /login. Once logged out, sending the user back to their Pod provider is
-  // consistent with the other apps; the full-page navigation discards all React/Refine state.
-  const handleLogout = async () => {
-    await authProvider.logout({});
-    window.location.href = frontendUrl || '/login';
-  };
+  // Goes back to the Pod provider
+  const { mutate: logout } = useLogout();
 
   return (
     <Dropdown
@@ -77,7 +70,7 @@ const UserMenu = ({ isMobile }: Props) => {
             key: 'logout',
             icon: <LogoutOutlined />,
             label: 'Se déconnecter',
-            onClick: () => handleLogout()
+            onClick: () => logout()
           }
         ]
       }}

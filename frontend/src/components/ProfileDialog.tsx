@@ -73,9 +73,9 @@ const ProfileDialog = ({ open, onClose }: Props) => {
       await createExperience({
         resource: 'experiences',
         values: {
-          'http://virtual-assembly.org/ontologies/pair#experienceSkill': { '@id': pick.skillId },
-          'http://virtual-assembly.org/ontologies/pair#experienceGrade': { '@id': pick.gradeId },
-          ...(pick.summary ? { 'https://www.w3.org/ns/activitystreams#summary': pick.summary } : {})
+          'pair:experienceSkill': pick.skillId,
+          'pair:experienceGrade': pick.gradeId,
+          ...(pick.summary ? { summary: pick.summary } : {})
         }
       });
       experiencesQuery.refetch();

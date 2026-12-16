@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import type { I18nProvider } from '@refinedev/core';
+import { englishMessages, frenchMessages, mergeMessages } from '@activitypods/refine-antd';
 
 import en from './locales/en.json';
 import fr from './locales/fr.json';
@@ -8,7 +9,10 @@ import fr from './locales/fr.json';
 const APP_LANG = (import.meta.env.VITE_APP_LANG as string) || 'fr';
 
 i18next.use(initReactI18next).init({
-  resources: { en: { translation: en }, fr: { translation: fr } },
+  resources: {
+    en: { translation: mergeMessages(englishMessages, en) },
+    fr: { translation: mergeMessages(frenchMessages, fr) }
+  },
   lng: APP_LANG,
   fallbackLng: 'en',
   interpolation: { escapeValue: false }
@@ -20,12 +24,11 @@ i18next.use(initReactI18next).init({
  * in this app calls it today.
  *
  * The app's own screens keep their hardcoded French strings: the locale files only cover the
- * strings rendered by Refine itself (notifications, buttons) and by `@activitypods/refine-providers`'
- * `AntdAuthPage` / `AntdBackgroundChecks` (`pages.login.*`, `apods.error.*`).
+ * strings rendered by Refine itself (notifications, buttons), and override some of `@activitypods/refine-antd`.
  */
 export const i18nProvider: I18nProvider = {
   // Refine calls `translate(key, options, defaultMessage)` for its own built-in strings (and so
-  // do `AntdAuthPage` / `AntdBackgroundChecks`) -- forwarding the third argument as i18next's
+  // do `LoginPage` / `BackgroundChecks`) -- forwarding the third argument as i18next's
   // `defaultValue` means a key we haven't translated falls back to that English default rather
   // than rendering the raw key. Refine also uses a `translate(key, defaultMessage)` shorthand
   // (e.g. `translate('location.location', 'location')` for a resource's name in notifications),

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Space, Typography, Button, Spin, Checkbox, Alert } from 'antd';
 import { EditOutlined, EnvironmentOutlined, CheckCircleFilled } from '@ant-design/icons';
 import { useCreate, useOne, useUpdate } from '@refinedev/core';
-import { fetchJson } from '@activitypods/refine-providers/utils';
+import { fetchJson } from '@activitypods/refine-providers';
 import { useOwnProfile } from '../hooks/useOwnProfile';
 import AddressAutocomplete from './AddressAutocomplete';
 import { parseAddressFeature } from '../config/mapbox';
@@ -26,7 +26,7 @@ type Props = {
 /** View/add/edit the user's own vcard:Location — self-contained, used both in onboarding and the
  * profile page. The Location itself (street address, postal code...) stays private; only an
  * approximate (deliberately jittered) position gets copied onto the profile automatically, same
- * moment skills become visible — see backend/services/location.service.js. Consent is asked
+ * moment skills become visible. Consent is asked
  * once, up front, right here: the address input only appears once the user has agreed to that. */
 const AddressEditor = ({ onLocationChange }: Props) => {
   const [editing, setEditing] = useState(false);

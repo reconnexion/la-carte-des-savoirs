@@ -59,7 +59,7 @@ const MapPage = () => {
   // its first resolve pass against still-empty catalogs (skillsById/gradesById), which briefly
   // produces an empty members list — checking membersLoading alone wasn't enough to rule that
   // out, only catalogsLoading || membersLoading together is.
-  const warnedHandleRef = useRef<string>();
+  const warnedHandleRef = useRef<string>(undefined);
   useEffect(() => {
     if (!handle || catalogsLoading || membersLoading || warnedHandleRef.current === handle) return;
     if (!selectedMember) {

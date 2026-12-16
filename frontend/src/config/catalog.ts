@@ -1,9 +1,7 @@
-// Fetches the two small public catalogs (pair:Skill categories/skills, pair:Grade levels) hosted
-// directly by our own backend as plain public LDP containers (see backend/services/skills-catalog.service.js
-// and grades-catalog.service.js). These are not Pod resources, so they're read with a plain
-// unauthenticated fetch rather than through the Refine dataProvider.
+import { clientId } from 'virtual:app-manifest';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL as string;
+// The public catalogs of skills and grades, served by the agent (see agent/src/services/catalogs.service.ts)
+const CATALOGS_URL = new URL('/api/', clientId).href;
 
 export type SkillCatalogEntry = {
   id: string;
@@ -67,7 +65,7 @@ const fetchContainerMembers = async (containerUri: string): Promise<Record<strin
 };
 
 export const fetchSkillsCatalog = async (): Promise<SkillCatalogEntry[]> => {
-  const members = await fetchContainerMembers(`${BACKEND_URL}pair/skill`);
+  const members = await fetchContainerMembers(`${CATALOGS_URL}pair/skill`);
   return members.map(member => ({
     id: asId(member) || member.id,
     label: asLiteral(member[RDFS_LABEL] ?? member['rdfs:label']) || '',
@@ -76,7 +74,7 @@ export const fetchSkillsCatalog = async (): Promise<SkillCatalogEntry[]> => {
 };
 
 export const fetchGradesCatalog = async (): Promise<GradeCatalogEntry[]> => {
-  const members = await fetchContainerMembers(`${BACKEND_URL}pair/grade`);
+  const members = await fetchContainerMembers(`${CATALOGS_URL}pair/grade`);
   return members
     .map(member => ({
       id: asId(member) || member.id,

@@ -2,17 +2,12 @@ import { useState } from 'react';
 import { Modal, Input, Avatar, Space, Typography, Alert, App } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useGetIdentity } from '@refinedev/core';
-import { fetchJson } from '@activitypods/refine-providers/utils';
-import { authProvider } from '../providers';
+import { useOutbox } from '@activitypods/refine-hooks';
+import { AS_PUBLIC, JSON_CONTEXT } from '../config/jsonld';
 import type { NetworkMember, NetworkSkill } from '../hooks/useNetworkSkills';
 
 const { Text } = Typography;
 const { TextArea } = Input;
-
-const AS_PUBLIC = 'https://www.w3.org/ns/activitystreams#Public';
-// Full IRI, not the apods: CURIE — sent as-is with no dependency on the request's own @context
-// mapping that prefix (see endorsement.service.js for the matching half of this).
-const APODS_ENDORSE = 'http://activitypods.org/ns/core#Endorse';
 
 type Props = {
   open: boolean;
@@ -28,6 +23,7 @@ type Props = {
 const EndorseDialog = ({ open, onClose, member, skill, onSent }: Props) => {
   const { message } = App.useApp();
   const { data: identity } = useGetIdentity<{ id: string }>();
+  const outbox = useOutbox({ jsonContext: JSON_CONTEXT });
   const [content, setContent] = useState('');
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string>();
@@ -47,37 +43,20 @@ const EndorseDialog = ({ open, onClose, member, skill, onSent }: Props) => {
     setSending(true);
     setError(undefined);
     try {
-      const session = authProvider.getSession();
-      if (!session) throw new Error('Not authenticated');
-
-      // The outbox URL isn't predictable from the WebID alone, so it's fetched fresh rather than
-      // guessed — same convention as elsewhere in this app.
-      const { json: myActor } = await fetchJson(identity.id, {}, session.token);
-      const outboxUri = myActor?.outbox;
-      if (!outboxUri) throw new Error("Impossible de trouver votre boîte d'envoi (outbox)");
-
       // The Pod provider's own built-in setRightsHandler (activitypub.activity's own
       // ActivitiesHandlerMixin, match: '*') automatically grants read rights matching to/cc — and
       // public read when the activity is publicly addressed — on every emitted activity,
       // Endorse included. No app-side ACL code needed here at all; confirmed by inspecting the
       // triplestore directly after a send (a correct #Read acl:Authorization was already there
       // before this app ever touched it).
-      await fetchJson(
-        outboxUri,
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            '@context': 'https://www.w3.org/ns/activitystreams',
-            type: APODS_ENDORSE,
-            object: skill.uri,
-            content,
-            // Always public for now: the "public" switch and the "notify other contacts" (cc)
-            // option were removed until actual usage shows whether they're needed.
-            to: [member.webId, AS_PUBLIC]
-          })
-        },
-        session.token
-      );
+      await outbox.post({
+        type: 'apods:Endorse',
+        object: skill.uri,
+        content,
+        // Always public for now: the "public" switch and the "notify other contacts" (cc)
+        // option were removed until actual usage shows whether they're needed.
+        to: [member.webId, AS_PUBLIC]
+      });
 
       message.success('Recommandation envoyée !');
       onSent();

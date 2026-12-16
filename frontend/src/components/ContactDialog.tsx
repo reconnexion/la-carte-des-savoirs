@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Modal, Input, Avatar, Space, Typography, Alert, App } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useGetIdentity } from '@refinedev/core';
-import { fetchJson } from '@activitypods/refine-providers/utils';
-import { authProvider } from '../providers';
+import { useOutbox } from '@activitypods/refine-hooks';
+import { JSON_CONTEXT } from '../config/jsonld';
 import type { NetworkMember } from '../hooks/useNetworkSkills';
 
 const { Text } = Typography;
@@ -25,6 +25,7 @@ type Props = {
 const ContactDialog = ({ open, onClose, member }: Props) => {
   const { message: messageApi } = App.useApp();
   const { data: identity } = useGetIdentity<{ id: string }>();
+  const outbox = useOutbox({ jsonContext: JSON_CONTEXT });
   const [subject, setSubject] = useState('');
   const [content, setContent] = useState('');
   const [sending, setSending] = useState(false);
@@ -46,30 +47,13 @@ const ContactDialog = ({ open, onClose, member }: Props) => {
     setSending(true);
     setError(undefined);
     try {
-      const session = authProvider.getSession();
-      if (!session) throw new Error('Not authenticated');
-
-      // The outbox URL isn't predictable from the WebID alone, so it's fetched fresh rather than
-      // guessed — same convention as elsewhere in this app.
-      const { json: myActor } = await fetchJson(identity.id, {}, session.token);
-      const outboxUri = myActor?.outbox;
-      if (!outboxUri) throw new Error("Impossible de trouver votre boîte d'envoi (outbox)");
-
-      await fetchJson(
-        outboxUri,
-        {
-          method: 'POST',
-          body: JSON.stringify({
-            '@context': 'https://www.w3.org/ns/activitystreams',
-            type: 'Note',
-            attributedTo: identity.id,
-            to: [member.webId],
-            summary: subject || undefined,
-            content
-          })
-        },
-        session.token
-      );
+      await outbox.post({
+        type: 'Note',
+        attributedTo: identity.id,
+        to: [member.webId],
+        summary: subject || undefined,
+        content
+      });
 
       messageApi.success('Message envoyé !');
       handleClose();

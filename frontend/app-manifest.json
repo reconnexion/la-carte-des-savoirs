@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
+  "name": "La Carte des Savoirs",
+  "description": {
+    "fr": "Partagez vos savoirs avec votre réseau",
+    "en": "Share your skills with your network"
+  },
+  "thumbnail": "favicon.svg",
+  "supportedLocales": ["fr"],
+  "accessNeeds": {
+    "@user": {
+      "required": [
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/pair/ExperienceAssociation",
+          "accessMode": ["acl:Read", "acl:Write", "acl:Control"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/vcard/Location",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/apods/Endorse",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Note",
+          "accessMode": ["acl:Read", "acl:Write"]
+        },
+        "apods:ReadInbox",
+        "apods:ReadOutbox",
+        "apods:PostOutbox"
+      ]
+    }
+  }
+}

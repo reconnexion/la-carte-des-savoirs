@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "debutant",
+    "label": "Débutant",
+    "position": 1
+  },
+  {
+    "slug": "intermediaire",
+    "label": "Intermédiaire",
+    "position": 2
+  },
+  {
+    "slug": "confirme",
+    "label": "Confirmé",
+    "position": 3
+  },
+  {
+    "slug": "expert",
+    "label": "Expert",
+    "position": 4
+  }
+]
