@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useList } from '@refinedev/core';
+import { useGetIdentity, useList } from '@refinedev/core';
+import type { Identity } from '@activitypods/refine-providers';
+import { getMainProfileUri } from './useOwnProfile';
 
 const asId = (value: unknown): string | undefined => {
   if (!value) return undefined;
@@ -57,12 +59,14 @@ export const useEndorsements = (recommendationUris: string[], token?: string) =>
   // Reuses the same 'profile' list query as useNetworkSkills (self + contacts) — React Query
   // dedupes the identical, already-in-flight/cached request rather than refetching.
   const { result: profilesResult } = useList({ resource: 'profile', pagination: { pageSize: 200 } });
+  const { data: identity } = useGetIdentity<Identity>();
+  const mainProfileUri = getMainProfileUri(identity);
 
   const profilesByWebId = useMemo(() => {
     const map = new Map<string, { name: string; photo?: string; profileUri: string }>();
     for (const profile of (profilesResult?.data ?? []) as any[]) {
       const webId = asId(profile['describes']);
-      if (!webId) continue;
+      if (!webId || (webId === identity?.id && profile.id !== mainProfileUri)) continue;
       map.set(webId, {
         name: asLiteral(profile['vcard:given-name']) || asLiteral(profile['vcard:fn']) || webId,
         photo: asId(profile['vcard:photo']) || asLiteral(profile['vcard:photo']),
@@ -70,7 +74,7 @@ export const useEndorsements = (recommendationUris: string[], token?: string) =>
       });
     }
     return map;
-  }, [profilesResult?.data]);
+  }, [profilesResult?.data, identity?.id, mainProfileUri]);
 
   const [endorsements, setEndorsements] = useState<Endorsement[]>([]);
   const [loading, setLoading] = useState(false);

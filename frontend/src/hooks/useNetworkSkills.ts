@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useList, useGetIdentity } from '@refinedev/core';
+import type { Identity } from '@activitypods/refine-providers';
 import { authProvider } from '../providers';
+import { getMainProfileUri } from './useOwnProfile';
 import type { SkillCatalogEntry, GradeCatalogEntry } from '../config/catalog';
 
 // Full IRIs for our custom pair# terms: the profile/experience resources come straight from the
@@ -97,7 +99,8 @@ export type NetworkMember = {
  * into ready-to-display skills and map coordinates.
  */
 export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatalog: GradeCatalogEntry[]) => {
-  const { data: identity } = useGetIdentity<{ id: string }>();
+  const { data: identity } = useGetIdentity<Identity>();
+  const mainProfileUri = getMainProfileUri(identity);
   const { result: profilesResult, query: profilesQuery } = useList({ resource: 'profile', pagination: { pageSize: 200 } });
   const profilesLoading = profilesQuery.isLoading;
 
@@ -119,6 +122,7 @@ export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatal
   const lastResolvedRef = useRef<{
     dataUpdatedAt: number;
     identityId?: string;
+    mainProfileUri?: string;
     skillsCatalog: SkillCatalogEntry[];
     gradesCatalog: GradeCatalogEntry[];
   } | null>(null);
@@ -127,6 +131,7 @@ export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatal
     !lastResolvedRef.current ||
     lastResolvedRef.current.dataUpdatedAt !== profilesQuery.dataUpdatedAt ||
     lastResolvedRef.current.identityId !== identity?.id ||
+    lastResolvedRef.current.mainProfileUri !== mainProfileUri ||
     lastResolvedRef.current.skillsCatalog !== skillsCatalog ||
     lastResolvedRef.current.gradesCatalog !== gradesCatalog;
 
@@ -136,7 +141,13 @@ export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatal
 
     // Captured now so the ref gets stamped with exactly the inputs this run used, even if props/
     // query state have already moved on again by the time it finishes.
-    const resolvedFor = { dataUpdatedAt: profilesQuery.dataUpdatedAt, identityId: identity?.id, skillsCatalog, gradesCatalog };
+    const resolvedFor = {
+      dataUpdatedAt: profilesQuery.dataUpdatedAt,
+      identityId: identity?.id,
+      mainProfileUri,
+      skillsCatalog,
+      gradesCatalog
+    };
 
     const resolve = async () => {
       const profiles = profilesResult?.data ?? [];
@@ -154,6 +165,8 @@ export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatal
             const profileUri = profile.id;
             const webId = asId(profile['describes']) || profileUri;
             const isSelf = webId === identity?.id;
+            // Our other profiles (e.g. for a group) are not used by the app
+            if (isSelf && profileUri !== mainProfileUri) return undefined;
             // Our own resources may not be public yet (e.g. address shared but not yet
             // confirmed) — read those authenticated, so we always see ourselves regardless of
             // sharing status. Anyone else's must be public (the whole point of the "share with
@@ -248,7 +261,7 @@ export const useNetworkSkills = (skillsCatalog: SkillCatalogEntry[], gradesCatal
     // (each run called setMembers, triggering a re-render, producing a new wrapper, re-triggering
     // the effect...).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profilesQuery.dataUpdatedAt, identity?.id, skillsById, gradesById, catalogsReady]);
+  }, [profilesQuery.dataUpdatedAt, identity?.id, mainProfileUri, skillsById, gradesById, catalogsReady]);
 
   return { members, loading: profilesLoading || isStale, refetch: profilesQuery.refetch };
 };
