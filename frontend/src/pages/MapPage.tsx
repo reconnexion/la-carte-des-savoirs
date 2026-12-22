@@ -126,8 +126,9 @@ const MapPage = () => {
   const frontendUrl = nodeinfo?.metadata?.frontend_url;
   const [networkBannerClosed, setNetworkBannerClosed] = useState(false);
   const nobodyElseOnMap = !members.some(member => !member.isSelf && member.lat !== undefined && member.lng !== undefined);
-  const showNetworkBanner =
-    hasLoadedOnce && !membersLoading && hasOwnExperiences && nobodyElseOnMap && !networkBannerClosed;
+  // Not gated on membersLoading: it flips on every background refetch of profiles (see above)
+  // while members keeps its previous value, which made the banner blink.
+  const showNetworkBanner = hasLoadedOnce && hasOwnExperiences && nobodyElseOnMap && !networkBannerClosed;
 
   const handleProfileDialogClose = () => {
     setProfileDialogOpen(false);
